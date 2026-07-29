@@ -1,0 +1,226 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+
+\geometry{margin=2.5cm}
+\onehalfspacing
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\includegraphics[width=3cm]{FCClogo.jpg}\\[0.3cm]
+{\large \textbf{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}}\\[0.1cm]
+{\small Facultad de Ciencias de la Computación}\\[1cm]
+{\large \textbf{Asignatura:}}\\[0.2cm]
+{\normalsize Aplicaciones distribuidas}\\[0.9cm]
+\rule{\textwidth}{0.5pt}\\[0.9cm]
+{\Large \textbf{Informe de las exposiciones II Corte}}\\[0.5cm]
+\rule{\textwidth}{0.5pt}\\[1.2cm]
+
+{\large \textbf{Estudiante:}}\\[0.6cm]
+{\normalsize
+Bedón Viteri Keyla\\[1cm]
+}
+{\large \textbf{Docente:} Ing. Guerrero Ulloa Gleiston Cicero, PhD}\\[0.3cm]
+{\large \textbf{Carrera:} Ingeniería en Software}\\[1.5cm]
+{\large Año Lectivo 2026}
+
+\end{titlepage}
+
+\section*{INFORME EVALUATIVO DE LAS EXPOSICIONES}
+\textbf{Instrumento de Evaluación:} Rúbrica de Material de Apoyo Visual — EX-PFC-E3-DIAP
+
+\hrulefill
+
+\section{EQUIPO 1: ACC (Sistema de Soporte Técnico ISP)}
+
+\subsection{A. Cumplimiento General de Lineamientos y Diapositivas ($\sim 96\,\%$ — Banda Sobresaliente, 9.6/10)}
+
+\begin{itemize}
+    \item \textbf{Porcentaje de cumplimiento de la guía:} \textbf{96\,\%} ($\sim 9.6 / 10$ puntos).
+    \item \textbf{Evaluación por Dimensiones:}
+    \begin{itemize}
+        \item \textbf{D1. Estructura y Cobertura (1.5 / 1.5): 100\% (Sobresaliente).} Portada impecable con roles y URL en una sola línea (Diap. 1). Contraste planificado vs. construido explícito (Diap. 5) y cierre formal con riesgos/conclusiones (Diap. 14-15).
+        \item \textbf{D2. Economía Textual (2.0 / 2.0): 100\% (Sobresaliente).} Cumplimiento estricto del Principio de Anclaje: enunciados telegráficos sin oraciones explicativas largas o párrafos.
+        \item \textbf{D3. Uso del Espacio (1.4 / 1.5): 93\% (Sobresaliente).} Distribución equilibrada entre el 70\% y 90\% del área útil, destacando diagramas C4 y fragmentos de código amplios.
+        \item \textbf{D4. Color y Contraste (1.5 / 1.5): 100\% (Sobresaliente).} Paleta con codificación semántica clara (ámbar = refactorizado, teal = nuevo). Cumple con la redundancia semántica exigida.
+        \item \textbf{D5. Representación Técnica (1.5 / 1.5): 100\% (Sobresaliente).} Excelente representación: Diagrama C4 Nivel 2 propio (Diap. 3), DDL Explícito en SQL (Diap. 6), consola formateada (Diap. 9) y gráficos de barras con $n=600,000$ e indicación de semilla determinista \texttt{seed=42} (Diap. 11).
+        \item \textbf{D6. Numeración y Demo (0.95 / 1.0): 95\% (Sobresaliente).} Pie de página con numeración $n/N$ fija y marcador de sección (Diap. 1-17). Incluye diapositiva-ancla de demo (Diap. 12) y respuesta de respaldo ejecutada (Diap. 13).
+        \item \textbf{D7. Rigor Académico (0.95 / 1.0): 95\% (Sobresaliente).} Marcaciones de citas IEEE explícitas \texttt{[1], [2], [4], [5]} en diapositivas de contenido (Diap. 7, 11, 17) y declaración de IA completa con Claude Code (Diap. 16).
+    \end{itemize}
+    \item \textbf{Penalizaciones Aplicadas:} \textbf{0.0 puntos.}
+\end{itemize}
+
+\subsection{B. Evaluación Individual por Integrante (ACC)}
+
+\subsubsection*{1. Carlos Carpio (Datos / Reportes y Demo)}
+\begin{itemize}
+    \item \textbf{Porcentaje de tiempo expuesto:} \textbf{29\,\%} del tiempo del equipo ($\sim 7.8$ min).
+    \item \textbf{Claridad:} \textbf{Alta.} Directo, utilizando terminología precisa sobre orquestación asíncrona y respuesta de APIs.
+    \item \textbf{Coherencia:} \textbf{Sobresaliente.} Dirige la introducción general y realiza el anclaje perfecto para la ejecución de la prueba técnica en la demo.
+    \item \textbf{Ampliación del contenido:} \textbf{Sí.} Explica la interacción entre servicios desacoplados y el papel de la persistencia polyglot.
+    \item \textbf{Exposición sobre implementación:} \textbf{Sí, totalmente práctica.} Detalló los endpoints \texttt{POST /tickets} con Bearer JWT, la publicación del evento \texttt{ticket.created} en Apache Kafka y la captura de resultados con \texttt{curl} (Diap. 8, 12, 13).
+    \item \textbf{Resumen de lo expuesto:} Hoja de ruta inicial, artefactos en el repositorio y la demostración en vivo (creación de ticket $\rightarrow$ Kafka $\rightarrow$ notificación) con su respaldo de respuesta (Diap. 1, 8, 12, 13).
+\end{itemize}
+
+\subsubsection*{2. Cristhian Pacheco (Ticket-Service / Spark)}
+\begin{itemize}
+    \item \textbf{Porcentaje de tiempo expuesto:} \textbf{26\,\%} del tiempo del equipo ($\sim 7.0$ min).
+    \item \textbf{Claridad:} \textbf{Alta.} Exposición teórica y técnica sumamente rigurosa sobre modelos de datos y teoría de sistemas distribuidos.
+    \item \textbf{Coherencia:} \textbf{Alta.} Articula el problema del dominio directamente con las soluciones de fragmentación y consistencia.
+    \item \textbf{Ampliación del contenido:} \textbf{Sí, con profundidad académica.} Desarrolló los fundamentos del teorema CAP/PACELC aplicados a CockroachDB y el consenso Raft.
+    \item \textbf{Exposición sobre implementación:} \textbf{Sí, enfocada en código y arquitectura de datos.} Explicó el script DDL SQL de \texttt{PARTITION BY RANGE (created\_at)} (Diap. 6), el aislamiento serializable con error \texttt{SQLSTATE 40001} y el pipeline de Spark en Python para 600k filas (Diap. 7, 11).
+    \item \textbf{Resumen de lo expuesto:} Definición del problema, fragmentación por fecha en CockroachDB, ubicación CAP/PACELC y analítica paralela con Spark (Diap. 2, 6, 7, 11).
+\end{itemize}
+
+\subsubsection*{3. Robinson Cando (Pruebas / Métricas / Protocolo)}
+\begin{itemize}
+    \item \textbf{Porcentaje de tiempo expuesto:} \textbf{24\,\%} del tiempo del equipo ($\sim 6.5$ min).
+    \item \textbf{Claridad:} \textbf{Media-Alta.} Muy metódico en la presentación de evidencias cuantitativas.
+    \item \textbf{Coherencia:} \textbf{Alta.} Conecta la planificación de la E3 con los resultados medidos y los pendientes reales hacia la E4.
+    \item \textbf{Ampliación del contenido:} \textbf{Sí.} Justifica el uso de métricas personalizadas para detectar saturaciones de pool de conexiones antes de llegar a producción.
+    \item \textbf{Exposición sobre implementación:} \textbf{Sí, rigurosa.} Presentó salidas reales de consola de Prometheus (\texttt{Actuator}), la validación con \texttt{promtool check metrics} (Diap. 9) y las pruebas de integración con \texttt{Testcontainers} (Diap. 10).
+    \item \textbf{Resumen de lo expuesto:} Estado del avance (planificado vs. real), validación de métricas en Prometheus, verificación de corrección y riesgos/plan hacia E4 (Diap. 5, 9, 10, 14).
+\end{itemize}
+
+\subsubsection*{4. Jeremy Álvarez (Arquitectura / Notificaciones / IA)}
+\begin{itemize}
+    \item \textbf{Porcentaje de tiempo expuesto:} \textbf{12\,\%} del tiempo del equipo ($\sim 3.2$ min — intervención breve/superficial).
+    \item \textbf{Claridad:} \textbf{Baja.} Exposición apresurada con vacíos explicativos sobre los componentes del sistema.
+    \item \textbf{Coherencia:} \textbf{Media-Baja.} Mención vaga de la arquitectura sin conectar adecuadamente los diagramas con la implementación.
+    \item \textbf{Ampliación del contenido:} \textbf{No.} Se limitó a mencionar someramente los diagramas sin profundización técnica ni justificación de decisiones.
+    \item \textbf{Exposición sobre implementación:} \textbf{Insuficiente.} Mencionó superficialmente la existencia del Diagrama C4 Nivel 2 (Diap. 3) y el cluster CockroachDB (Diap. 4), pero omitió el detalle de flujo, interacción entre contenedores e infraestructura.
+    \item \textbf{Resumen de lo expuesto:} Mención breve del diagrama C4 de contenedores, lectura rápida de la declaración de IA y breves palabras de cierre (Diap. 3, 4, 15, 16).
+\end{itemize}
+
+\section{EQUIPO 2: SCLI (Sistema de Control y Logística Interna)}
+
+\subsection{A. Cumplimiento General de Lineamientos y Diapositivas ($\sim 79\,\%$ — Banda Satisfactorio, 7.9/10)}
+
+\begin{itemize}
+    \item \textbf{Porcentaje de cumplimiento de la guía:} \textbf{79\,\%} ($\sim 7.9 / 10$ puntos).
+    \item \textbf{Evaluación por Dimensiones:}
+    \begin{itemize}
+        \item \textbf{D1. Estructura y Cobertura (1.5 / 1.5): 100\% (Sobresaliente).} Incluye portada completa, hoja de ruta y los 14 bloques mínimos de la Tabla 1 de la rúbrica. Contrasta explícitamente lo planificado vs. lo construido vs. lo no logrado.
+        \item \textbf{D2. Economía Textual (1.8 / 2.0): 90\% (Sobresaliente/Satisfactorio).} Viñetas telegráficas, sin párrafos extensos. Cumple con la regla de un máximo de 2 líneas por idea.
+        \item \textbf{D3. Uso del Espacio (1.1 / 1.5): 73\% (Satisfactorio).} Estimación conservadora por riesgo de zonas subutilizadas o no verificar el render exacto del 70\%-90\% de área útil.
+        \item \textbf{D4. Color y Contraste (1.1 / 1.5): 73\% (Satisfactorio).} No se incluyó la declaración explícita de la herramienta de medición de contraste (WCAG 2.2) exigida en el criterio 4.1.
+        \item \textbf{D5. Representación Técnica (1.2 / 1.5): 80\% (Satisfactorio).} Diagramas propios en notación estándar. Puntos débiles: medición cuantitativa con $n=1$ (sin repeticiones suficientes) y ausencia de fragmentos de código monoespaciado visibles.
+        \item \textbf{D6. Numeración y Demo (0.65 / 1.0): 65\% (En Desarrollo).} Numeración $n/N$ correcta. \textbf{Punto crítico:} Ausencia de respaldo de la demo (vídeo o capturas incrustadas).
+        \item \textbf{D7. Rigor Académico (1.0 / 1.0): 100\% (Sobresaliente).} Citas IEEE al pie, declaración de uso de IA generativa y referencias finales.
+    \end{itemize}
+    \item \textbf{Penalizaciones Aplicadas (Sección 7 de la rúbrica):} \textbf{-0.5 puntos} por ausencia del plan de contingencia de la demostración incrustado en el mazo.
+\end{itemize}
+
+\subsection{B. Evaluación Individual por Integrante (SCLI)}
+
+\subsubsection*{1. Freddy Farinango}
+\begin{itemize}
+    \item \textbf{Porcentaje de tiempo expuesto:} \textbf{32\,\%} del tiempo del equipo ($\sim 8.6$ min de 27.3 min de exposición total).
+    \item \textbf{Claridad:} \textbf{Media-Alta.} Mantiene un orden explicativo fluido, aunque presenta varias oraciones e ideas inconclusas durante la locución oral.
+    \item \textbf{Coherencia:} \textbf{Alta.} Sigue una secuencia lógica impecable en la estructura de arquitectura (antecedentes $\rightarrow$ microservicios $\rightarrow$ stack de tecnologías $\rightarrow$ contenedorización Docker).
+    \item \textbf{Ampliación del contenido:} \textbf{Sí, ampliamente.} No se limita a leer; aporta datos adicionales como la migración de Vue "time and live" a Vue estándar, adaptabilidad con PostgreSQL y detalles de red en Docker.
+    \item \textbf{Exposición sobre implementación:} \textbf{Sí, detallada.} Explicó la estructura de \texttt{Dockerfile} y \texttt{docker-compose}, mapeo de puertos y consumo de endpoints inter-servicios (\texttt{/api/v1/agendar}, \texttt{/api/v1/disponibilidad-laboratorios}).
+    \item \textbf{Resumen de lo expuesto:} Cubrió el bloque de arquitectura, alcance, stack tecnológico y despliegue con Docker. \textit{(Nota: En el mazo de diapositivas, este bloque figuraba erróneamente rotulado bajo el nombre de Isaías Urbina).}
+\end{itemize}
+
+\subsubsection*{2. Ivan Villamarin}
+\begin{itemize}
+    \item \textbf{Porcentaje de tiempo expuesto:} \textbf{35\,\%} del tiempo del equipo ($\sim 9.5$ min — el expositor con más tiempo).
+    \item \textbf{Claridad:} \textbf{Media.} Acumula la mayor carga del habla, presentando tramos con dicción acelerada y algunas imprecisiones léxicas.
+    \item \textbf{Coherencia:} \textbf{Media-Alta.} Sigue el hilo de la arquitectura y la pasarela API Gateway, aunque se desvía a detallar reglas de negocio no ilustradas en las diapositivas.
+    \item \textbf{Ampliación del contenido:} \textbf{Sí, notablemente.} Detalló la lógica de priorización de reservas (Coordinación $\rightarrow$ Docentes $\rightarrow$ Casos Especiales) y justificó la distribución de responsabilidades en el clúster.
+    \item \textbf{Exposición sobre implementación:} \textbf{Sí.} Realizó la demostración del flujo de inicio de sesión con JWT, el panel de administración y el control de accesos basado en roles (RBAC).
+    \item \textbf{Resumen de lo expuesto:} Expuso el flujo de arquitectura, autenticación con tokens JWT, pasarela API Gateway y la demostración en vivo.
+\end{itemize}
+
+\subsubsection*{3. Harold Vinueza}
+\begin{itemize}
+    \item \textbf{Porcentaje de tiempo expuesto:} \textbf{24\,\%} del tiempo del equipo ($\sim 6.4$ min).
+    \item \textbf{Claridad:} \textbf{Media.} Manejo de terminología técnica de alto nivel (consenso Raft, quórum, mayoría), aunque la velocidad de habla generó leves distorsiones léxicas.
+    \item \textbf{Coherencia:} \textbf{Alta.} Mantiene un rigor metodológico excelente en la transición entre la decisión técnica (ADR-004), las alternativas descartadas y las evidencias cuantitativas.
+    \item \textbf{Ampliación del contenido:} \textbf{Sí, de forma sustancial.} Corrigió y expandió cifras en vivo relativas al número de archivos Java y detalle exacto de la cobertura de endpoints.
+    \item \textbf{Exposición sobre implementación:} \textbf{Sí, muy técnica.} Explicó la cobertura de pruebas de integración por microservicio, entornos CI/CD, la propiedad \texttt{CDB\_TEST\_ENABLE} y endpoints del sistema.
+    \item \textbf{Resumen de lo expuesto:} Cubrió las decisiones de arquitectura (ADR-003/004) y el bloque de evidencias de pruebas/métricas. \textit{(Nota: El ADR-004 constaba rotulado bajo el nombre de Freddy Farinango).}
+\end{itemize}
+
+\subsubsection*{4. Isaías Urbina}
+\begin{itemize}
+    \item \textbf{Porcentaje de tiempo expuesto:} \textbf{10\,\%} del tiempo del equipo ($\sim 2.8$ min — desbalance significativo respecto al resto del grupo).
+    \item \textbf{Claridad:} \textbf{Media.} Intervenciones breves; la mayoría consistió en apoyar o completar frases de sus compañeros.
+    \item \textbf{Coherencia:} \textbf{Alta en su tramo de cierre.} Explicación sólida del manejo de concurrencia y excepciones.
+    \item \textbf{Ampliación del contenido:} \textbf{Parcial.} La mayor parte de su tiempo apoyó la presentación de Harold, salvo en su bloque de cierre donde sí profundizó la lógica del código de estado HTTP.
+    \item \textbf{Exposición sobre implementación:} \textbf{Sí, puntual.} Explicó el control de concurrencia optimista mediante la anotación \texttt{@Version}, la atomicidad de transacciones y el retorno del código HTTP \texttt{409 Conflict}.
+    \item \textbf{Resumen de lo expuesto:} Intervención corta enfocada en el cierre de mecanismos de concurrencia optimista y gestión de transacciones. \textit{(Nota: El primer bloque de arquitectura estaba rotulado a su nombre pero fue expuesto por Freddy).}
+\end{itemize}
+
+\section{EQUIPO 3: TiendaTech}
+
+\subsection{A. Cumplimiento General de Lineamientos y Diapositivas ($\sim 93\,\%$ — Banda Sobresaliente, 9.3/10)}
+
+\begin{itemize}
+    \item \textbf{Porcentaje de cumplimiento de la guía:} \textbf{93\,\%} ($\sim 9.3 / 10$ puntos).
+    \item \textbf{Evaluación por Dimensiones:}
+    \begin{itemize}
+        \item \textbf{D1. Estructura y Cobertura (1.5 / 1.5): 100\% (Sobresaliente).} Cobertura completa de los 14 bloques requeridos. Muestra de forma transparente los pendientes en la diapositiva "Avance E3".
+        \item \textbf{D2. Economía Textual (1.9 / 2.0): 95\% (Sobresaliente).} Cumplimiento riguroso de la regla de dos líneas y límite de viñetas. Sintaxis completamente nominal.
+        \item \textbf{D3. Uso del Espacio (1.2 / 1.5): 80\% (Satisfactorio).} Punto a mejorar: Varias diapositivas concentran el contenido en la parte superior dejando un espacio blanco residual en la mitad inferior ($< 70\%$ ocupación).
+        \item \textbf{D4. Color y Contraste (1.5 / 1.5): 100\% (Sobresaliente).} Fondo oscuro sólido con texto claro de alto contraste. Paleta semántica limpia de 3 colores combinada con símbolos ($\checkmark$/$\triangle$) para evitar la dependencia croma exclusiva.
+        \item \textbf{D5. Representación Técnica (1.5 / 1.5): 100\% (Sobresaliente).} Diagrama C4 propio, código con sintaxis resaltada y gráfico de barras cuantitativo con condiciones de ejecución explícitas.
+        \item \textbf{D6. Numeración y Demo (1.0 / 1.0): 100\% (Sobresaliente).} Formato $n/N$ impecable. Excelente implementación del plan de contingencia de la demo incrustado en el mazo con respaldo A/B/C/D.
+        \item \textbf{D7. Rigor Académico (0.8 / 1.0): 80\% (Satisfactorio).} Declaración de IA completa. Punto débil: Ausencia de citas abreviadas IEEE al pie de datos cuantitativos específicos en las diapositivas de contenido (solo compiladas al final).
+    \end{itemize}
+    \item \textbf{Penalizaciones Aplicadas:} \textbf{0.0 puntos.}
+\end{itemize}
+
+\subsection{B. Evaluación Individual por Integrante (TiendaTech)}
+
+\subsubsection*{1. José Lozano}
+\begin{itemize}
+    \item \textbf{Porcentaje de tiempo expuesto:} \textbf{31\,\%} del tiempo del equipo ($\sim 7.6$ min).
+    \item \textbf{Claridad:} \textbf{Media-Alta.} Utiliza preguntas retóricas para guiar la audiencia a través del diseño y justificación.
+    \item \textbf{Coherencia:} \textbf{Alta.} Secuencia impecable: Decisión $\rightarrow$ Evidencia $\rightarrow$ Mediciones de rendimiento.
+    \item \textbf{Ampliación del contenido:} \textbf{Sí, notablemente.} Realizó un autoanálisis crítico sobre la deuda técnica del sistema, identificando la concentración excesiva de endpoints (53 de 84) en el microservicio de usuarios.
+    \item \textbf{Exposición sobre implementación:} \textbf{Sí, extensa.} Explicación de la estructura del repositorio, orquestación con \texttt{docker-compose}, inventario de endpoints y ejecución de contenedores.
+    \item \textbf{Resumen de lo expuesto:} Decisiones técnicas, evidencias de repositorio, métricas y microservicios desplegados.
+\end{itemize}
+
+\subsubsection*{2. Jhinson Aucatoma}
+\begin{itemize}
+    \item \textbf{Porcentaje de tiempo expuesto:} \textbf{27\,\%} del tiempo del equipo ($\sim 6.7$ min).
+    \item \textbf{Claridad:} \textbf{Media-Alta.} Exposición fluida y bien articulada del dominio de negocio y arquitectura.
+    \item \textbf{Coherencia:} \textbf{Alta.} Adherencia total a la ruta: Problema $\rightarrow$ Arquitectura Vigente $\rightarrow$ Estado de Avance E3.
+    \item \textbf{Ampliación del contenido:} \textbf{Sí.} Aportó la justificación estratégica del asistente virtual y el desacoplamiento de inventario para evitar caídas en cascada.
+    \item \textbf{Exposición sobre implementación:} \textbf{Moderada.} Enfocado en arquitectura distribuida, esquemas de bases de datos y la delimitación de fronteras de contexto en contenedores.
+    \item \textbf{Resumen de lo expuesto:} Planteamiento del problema, diagrama de arquitectura de contenedores y estado del avance planificado vs. construido.
+\end{itemize}
+
+\subsubsection*{3. Jeremy Gaibor}
+\begin{itemize}
+    \item \textbf{Porcentaje de tiempo expuesto:} \textbf{24\,\%} del tiempo del equipo ($\sim 6.1$ min).
+    \item \textbf{Claridad:} \textbf{Media-Baja.} Es el tramo con mayor número de frases cortadas o muletillas, provocado por la ejecución de la prueba en tiempo real.
+    \item \textbf{Coherencia:} \textbf{Media.} La idea central (resiliencia y tolerancia a fallos) fue clara, pero la narrativa verbal perdió estructura durante la manipulación del software.
+    \item \textbf{Ampliación del contenido:} \textbf{Parcial.} Su aporte radicó en la demostración práctica e interactiva más que en el desarrollo discursivo.
+    \item \textbf{Exposición sobre implementación:} \textbf{Sí, altamente práctica.} Mostró código fuente en vivo, ejecución del checkout y la simulación de caída de un microservicio para verificar la tolerancia a fallos.
+    \item \textbf{Resumen de lo expuesto:} Muestra del código fuente, ejecución de la demo en vivo y simulación del plan de contingencia de fallos.
+\end{itemize}
+
+\subsubsection*{4. Andy Sanchez}
+\begin{itemize}
+    \item \textbf{Porcentaje de tiempo expuesto:} \textbf{18\,\%} del tiempo del equipo ($\sim 4.4$ min — reparto equitativo).
+    \item \textbf{Claridad:} \textbf{Media.} Correcto uso de terminología técnica avanzada (idempotencia, retries, timeouts), a pesar de ligeras imprecisiones por velocidad de lectura/habla.
+    \item \textbf{Coherencia:} \textbf{Media-Alta.} Siguió rigurosamente la secuencia: Análisis de Riesgos $\rightarrow$ Estrategias de Mitigación $\rightarrow$ Compromisos E4.
+    \item \textbf{Ampliación del contenido:} \textbf{Sí.} Argumentó la justificación de ocultar errores internos retornando respuestas genéricas (HTTP \texttt{404}) para la protección de la API.
+    \item \textbf{Exposición sobre implementación:} \textbf{Sí, puntual.} Explicó la implementación del patrón Timeout + Retry + Idempotencia y la gestión de excepciones durante el checkout.
+    \item \textbf{Resumen de lo expuesto:} Análisis de resultados, gestión de riesgos de calidad, plan de mitigación, conclusiones y declaración de uso de IA.
+\end{itemize}
+
+\end{document}
